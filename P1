@@ -1,0 +1,50 @@
+
+M_MAP = {
+    "._": "A",
+    "_...": "B",
+    "_._.": "C",
+    "_..": "D",
+    ".": "E",
+    ".._.": "F",
+    "__.": "G",
+    "....": "H",
+    "..": "I",
+    ".___": "J",
+    "_._": "K",
+    "._..": "L",
+    "__": "M",
+    "_.": "N",
+    "___": "O",
+    ".__.": "P",
+    "__._": "Q",
+    "._.": "R",
+    "...": "S",
+    "_": "T",
+    ".._": "U",
+    "..._": "V",
+    ".__": "W",
+    "_.._": "X",
+    "_.__": "Y",
+    "__..": "Z"
+}
+
+results = []
+
+def dfs(message, index, current):
+    if index == len(message):
+        results.append(current)
+        return
+
+    for code, letter in M_MAP.items():
+        if message.startswith(code, index):
+            dfs(message, index + len(code), current + letter)
+
+
+
+encrypted = input().strip()
+
+dfs(encrypted, 0, "")
+
+results.sort()
+for word in results:
+    print(word)
